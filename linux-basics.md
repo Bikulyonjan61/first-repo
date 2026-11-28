@@ -109,3 +109,30 @@ it records authentication related logs. Every login and sudo with who,whom when 
 - Whose password sudo asks for, and why: sudo asks for passward of the user which it is currently is in and which has access because to check the identity
 - Give / take admin: sudo usermod -aG sudo alice and sudo gpasswd -d alice sudo.
 - Least privilege means: give each person only the access they need, only for as long as they need it.
+
+## 9. Permissions deep-dive (Sat lab)
+- r on a folder = allows to list the content from a folder
+- x on a folder = can cd into the folder
+- w on a folder = can create, rename and delete a file
+- Editing a file needs w permission ; deleting it needs w permissions
+- Sticky bit (t): what it does, where I saw it, and how to set it: sticky bit(t) allows only the owner who created the file to delete it, i saw it in /tmp, we can set it nby chmod +t folder
+- Capital X in chmod: X gives execute to only folders , normal files stay non-executable
+- Special bit numbers: 1___ = sticky, 2___ = setgid
+
+## 10. Reading the manual
+- man sections: 1 = ___, 7 = ___
+- Search inside man: /name          next match:         quit: q
+- Where I found the sticky bit explained: in man 7 inode
+- /srv vs /opt vs /var/lib: src contains site specific data what is served by the system while /opt contains add on package that contains static files and /var/lab contains variable state information
+
+## 11. My 5 "why" questions
+- why do we need visudo to edit /etc/sudoers?
+because it checks of the command is correct or not 
+- why cna i delete a file i cant read?
+because we dont have to read the content to the file to delete it so if the file permission is 000 and the folder where the file is in has 777 we can delete the file
+- Why did bob's files show 1003 instead of a name after you deleted him?
+because we had delete the user bob but not its file and the files belong to bob which we deleted so its shows bob uid which is 1003
+- Why does cat ~/lab/note.txt work on a folder without r, but fail on a folder without x?
+because in a folder to open a file in a it needs x permission not r is to list the content in the folder
+- /tmp has the sticky bit, but your /srv/project doesn't. Why might the team folder not need it, and when would you add it there?
+the sticky bit allows only th owner of the file to delete it and we might need it because in a team if someone mistakingly deletes the files even if he didnt have the file permission he still can delete it because he has the folder permssins

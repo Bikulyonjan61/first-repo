@@ -114,16 +114,16 @@ it records authentication related logs. Every login and sudo with who,whom when 
 - r on a folder = allows to list the content from a folder
 - x on a folder = can cd into the folder
 - w on a folder = can create, rename and delete a file
-- Editing a file needs w permission ; deleting it needs w permissions
+- Editing a file needs files w permission ; deleting it needs folder w permissions
 - Sticky bit (t): what it does, where I saw it, and how to set it: sticky bit(t) allows only the owner who created the file to delete it, i saw it in /tmp, we can set it nby chmod +t folder
 - Capital X in chmod: X gives execute to only folders , normal files stay non-executable
-- Special bit numbers: 1___ = sticky, 2___ = setgid
+- Special bit numbers: 1777 = sticky, 2775 = setgid
 
 ## 10. Reading the manual
-- man sections: 1 = ___, 7 = ___
-- Search inside man: /name          next match:         quit: q
+- man sections: 1 = command, 7 = concept
+- Search inside man: /name          next match:    n     quit: q
 - Where I found the sticky bit explained: in man 7 inode
-- /srv vs /opt vs /var/lib: src contains site specific data what is served by the system while /opt contains add on package that contains static files and /var/lab contains variable state information
+- /srv vs /opt vs /var/lib: srv contains site specific data what is served by the system while /opt contains add on package that contains static files and /var/lib contains variable state information
 
 ## 11. My 5 "why" questions
 - why do we need visudo to edit /etc/sudoers?
@@ -135,4 +135,4 @@ because we had delete the user bob but not its file and the files belong to bob 
 - Why does cat ~/lab/note.txt work on a folder without r, but fail on a folder without x?
 because in a folder to open a file in a it needs x permission not r is to list the content in the folder
 - /tmp has the sticky bit, but your /srv/project doesn't. Why might the team folder not need it, and when would you add it there?
-the sticky bit allows only th owner of the file to delete it and we might need it because in a team if someone mistakingly deletes the files even if he didnt have the file permission he still can delete it because he has the folder permssins
+the sticky bit allows only th owner of the file to delete it and we might need it because in a team if someone mistakingly deletes the files even if he didnt have the file permission he still can delete it because he has the folder permssions. Teammates need to rename and replace each other's files. we would want to add it later when the team is big and some member might accidently delete other teammates file.

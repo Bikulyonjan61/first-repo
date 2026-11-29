@@ -135,4 +135,11 @@ because we had delete the user bob but not its file and the files belong to bob 
 - Why does cat ~/lab/note.txt work on a folder without r, but fail on a folder without x?
 because in a folder to open a file in a it needs x permission not r is to list the content in the folder
 - /tmp has the sticky bit, but your /srv/project doesn't. Why might the team folder not need it, and when would you add it there?
-the sticky bit allows only th owner of the file to delete it and we might need it because in a team if someone mistakingly deletes the files even if he didnt have the file permission he still can delete it because he has the folder permssions. Teammates need to rename and replace each other's files. we would want to add it later when the team is big and some member might accidently delete other teammates file.
+the sticky bit allows only th owner of the file to delete it and we might need it because in a team if someone mistakingly deletes the files even if he didnt have the file permission he still can delete it because he has the folder permssions. Teammates need to rename and cleanup each other's files. we would want to add it later when the team is big and some member might accidently delete other teammates file.
+
+A - Why did ls -l /usr/bin/cat show an arrow pointing somewhere else, and what did it point to?
+- because /usr/bin/ is shortcut for another folder that is ../lib/cargo/bin/coreutils/cat
+B - Why did apt install strace tree htop only install tree?
+- because strace and htop might already be installed and apt install installs program that are not installed
+C - Why did rm ask "remove write-protected file?" instead of just saying "Permission denied"?
+- when removing a file with no read write access in a folder with rwx it says remove write-protected file

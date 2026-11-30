@@ -29,11 +29,11 @@
 
 ## Week 4: how do I find out what a program is and where it lives? (which, type, ls -l /bin)
 - which: shows the location of the program
-type: shows the type of file it is
+type: shows if a command is built into bash (like cd) or a program file (like cat)
 ls -l /bin: lists file in /bin with details
 
 ## Week 4: what is a process, and how do I see its parent? (ps -o pid,ppid,cmd, htop)
-- a progress is a program that is currently running in a program
+- a process is a program while it is running; Linux gives each one a number (PID)
 pid: process id
 ppid: parent process id
 ps: display running processed
@@ -57,7 +57,8 @@ add to a group: sudo usermod -aG developers user
 to take them out:sudo gpasswd -d bikul developers
 
 ## Week 4: how do I delete a user safely without leaving orphaned files?
-- to delete a user safely: sudo deluser --remove-home bikul
+- first check what they own: sudo find / -user bikul 2>/dev/null
+- then delete, keeping a backup: sudo deluser --remove-home --backup-to /root bikul
 
 ## Week 4: what do r, w and x mean on a folder (not a file)?
 - In a folder

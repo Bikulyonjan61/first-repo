@@ -53,17 +53,17 @@
 - How I found who the 2nd "user" was (3 commands): using loginctl list-sessions it shoes me the current active sessions
 - timedatectl: local vs UTC, and what NTP does: local means my local time that is nepal timezone time and UTC means world clock time and NTP means Network Time Protocol used to synchronize time over a network
 - Why companies set servers to UTC: because local time varries from places and UTC is a world time same everywhere
-- Changing the time zone: sudo timezonectl set-timezone UTC or sudo timezonectl set-timezone Nepal/Kathmandu
+- Changing the time zone: sudo timedatectl set-timezone UTC or sudo timedatectl set-timezone Asia/Kathmandu
 - Changing the hostname (command + the 2 files that hold it): sudo hostnamectl set-hostname bikul. 2 files that holds hostname is cat /etc/hostname and cat /etc/hosts
-- Why my prompt didn't change, and the fix: 
-- Why /etc/hosts might be reset after reboot: 
+- Why my prompt didn't change, and the fix: exec bash (bash reads the name when it starts)
+- Why /etc/hosts might be reset after reboot: because cloud-init manages it
 
 ## 7. Working faster (Upskill Day 5)
-- nano: save / exit / search keys:  save- ctrl+x, exit- ctrl+c and search key- /(name)
-- less: / vs ? when searching, G and g:
+- nano: save / exit / search keys:  save- ctrl+o, exit- ctrl+x and search key- ctrl+w
+- less: / vs ? when searching, G and g: less: / searches forward,? backward, G: end , g: start
 - Why /var/log/syslog was out of date, and where the real logs are: In modern Ubuntu system logs are kept in systemd and only a copy is kept in /var/log/syslog
 - journalctl -u <service> --since "1 hour ago": this command shows the system logs related to <service> in last 1 hour
 - Dotfiles (.bashrc, .bash_history): these are hidden files .bashrc runs everytime bash starts and .bash_history stores the command previous executed in the terminal
-- history, !!, sudo !!, Ctrl+R: history shows all the command i have typed since the start of VM, !! re-runs the last command, sudo !! re-runs the previous command as admin
+- history, !!, sudo !!, Ctrl+R: history shows all the command i have typed since the start of VM, !! re-runs the last command, sudo !! re-runs the previous command as admin, ctrl+R: shows the past commands
 - Tab once vs Tab twice: tab once: fills the incomeplete command and tab twice shows several files that start with that
 - Why never type a password into a command:    because it is stored in history and anyone with access can view it

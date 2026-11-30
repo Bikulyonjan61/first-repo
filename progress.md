@@ -22,8 +22,8 @@
    - Bandit level: 10
 
    ## Week 4 (23 Nov – 30 Nov)
-- Planned: install multipass and launch lab VM, learn linux commands packages, groups and permissions, shared folder, users
-- Completed: Installed multipass and setup my own VM, learned basic commands, about shared folders and permissions, learned about users
+- Planned: install multipass and launch lab VM, learn linux commands packages, groups and permissions, shared folder, users, backingup files
+- Completed: Installed multipass and setup my own VM, learned basic commands, about shared folders and permissions, learned about users, I learned about backingup a file, knowning file type and viewing processes
 - Evidence: Have updated the commands i learned and some why questions and there answers in [linux-basics.md](linux-basics.md) and also documeted on my VM setup jorney in [vm_setup.md](vm_setup.md)
 - Problems: There was soo much to learn and i still have to learn for examples commands and permssions, there uses and what a command does, I got overwhelmed and even missed a commit.
 - Next action: Tue 1 Dec, 10 PM: Week 5, SSH keys

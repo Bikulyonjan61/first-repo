@@ -36,7 +36,7 @@
 - What's in mine (2 lines: whose, and which key types): In mine I have multipass padlock which is RSA and the macbooks with is ed25519
 
 ### The first attempt
-- What happened when I ran ssh ubuntu@<IP> before adding my key: when i ran ssh ubuntu<IP> I can login to my VM over the network
+- What happened when I ran ssh ubuntu@<IP> before adding my key: I was refused, Permission denied (publickey), because my key wasn't in authorized_keys yet.
 - What (publickey) in the error means: the server only allows key logins. No passwords at all.
 
 ### Getting my key onto the VM

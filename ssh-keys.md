@@ -26,3 +26,30 @@
 - one key per device
 - use a passphrase
 - If a private key leaks: create a new key can replace it everywhere its used its can rotate
+
+## Logging in with my key (Week 5, day 2)
+
+### authorized_keys
+- What it is: it is a public key that has been approved to open a system or server without password
+- Where it lives: it lives on the .ssh on the users home directory
+- Why I used >> and not >: >> adds the public key to the authorized kep file while > replaces it
+- What's in mine (2 lines: whose, and which key types): In mine I have multipass padlock which is RSA and the macbooks with is ed25519
+
+### The first attempt
+- What happened when I ran ssh ubuntu@<IP> before adding my key: when i ran ssh ubuntu<IP> I can login to my VM over the network
+- What (publickey) in the error means: 
+
+### Getting my key onto the VM
+- Why ssh-copy-id couldn't work: because ti need a password to word and i cannot use it
+- Command to copy the key file into the VM: multipass transfer ~/.ssh/id_ed25519.pub lab:/home/ubuntu/mac-key.pub
+- Command to add it to the list: cat ~/mac-key.pub >> ~/.ssh/authorized_keys
+- Why I deleted mac-key.pub afterwards: because its no use and i can login to my VM on my own device
+
+### Logging in
+- Command: ssh ubuntu@<IP>
+- The passphrase it asked for is:     (and why the server never sees it)
+
+### Proof in the logs
+- Command: sudo journalctl -u ssh --since "10 min ago" | grep -i accepted
+- How I knew which login was mine: I can see my comment and my encryption type aswell
+- What 192.168.252.1 is: it is the mac Ip address

@@ -30,14 +30,14 @@
 ## Logging in with my key (Week 5, day 2)
 
 ### authorized_keys
-- What it is: it is a public key that has been approved to open a system or server without password
+- What it is: it is a file holding list of public keys that user accepts
 - Where it lives: it lives on the .ssh on the users home directory
 - Why I used >> and not >: >> adds the public key to the authorized kep file while > replaces it
 - What's in mine (2 lines: whose, and which key types): In mine I have multipass padlock which is RSA and the macbooks with is ed25519
 
 ### The first attempt
 - What happened when I ran ssh ubuntu@<IP> before adding my key: when i ran ssh ubuntu<IP> I can login to my VM over the network
-- What (publickey) in the error means: 
+- What (publickey) in the error means: the server only allows key logins. No passwords at all.
 
 ### Getting my key onto the VM
 - Why ssh-copy-id couldn't work: because ti need a password to word and i cannot use it
@@ -47,9 +47,9 @@
 
 ### Logging in
 - Command: ssh ubuntu@<IP>
-- The passphrase it asked for is:     (and why the server never sees it)
+- The passphrase it asked for is: it unlocks your private key on the Mac. It's never sent to the server; the server only checks the key proof.
 
 ### Proof in the logs
 - Command: sudo journalctl -u ssh --since "10 min ago" | grep -i accepted
-- How I knew which login was mine: I can see my comment and my encryption type aswell
-- What 192.168.252.1 is: it is the mac Ip address
+- How I knew which login was mine: I can match my fingerprint and my key type aswell
+- What 192.168.252.1 is: it's your Mac's address on Multipass's private network, where the Mac acts as the VM's router.

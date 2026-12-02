@@ -11,13 +11,13 @@
 ## Making a key pair
 - Command: ssh-keygen -t ed25519 -C "bikul-macbook"
 - What -t ed25519 and -C mean: -t ed25519 is a type of key which is very secure and -C means comment 
-- Why I set a passphrase: even when someone gets the hash of the private key they need the passphrase to decode it without it its useless
-- The 2 files it made, and their permissions (and why they differ): ed25519 is where private key is stored and only has read permission for the user and ed25519.pub stores the public key and everyone has read permssion to it
+- Why I set a passphrase: passphrase encrypts the private key so even if its gets stolen its no use
+- The 2 files it made, and their permissions (and why they differ): ed25519 is where private key is stored and only has read and write permission for the user and ed25519.pub stores the public key and everyone has read permssion to it but only the owner has write permission
 
 ## Inside the keys
-- The 3 parts of the public key line: type, hash key, comment
-- The first line of a private key, and why GitHub scans for it: "-----BEGIN OPENSSH PRIVATE KEY-----" github and bots on the internet scan it to get access to your computer or terminal
-- Fingerprint: "ssh-keygen -lf ~/.ssh/id_ed25519.pub" , and what it's for: 
+- The 3 parts of the public key line: type, key, comment
+- The first line of a private key, and why GitHub scans for it: "-----BEGIN OPENSSH PRIVATE KEY-----" github scans for it to prevent to warn you or block the push
+- Fingerprint: "ssh-keygen -lf ~/.ssh/id_ed25519.pub" , and what it's for: the fingerprint is a short ID for comparing keys, e.g. checking it's the same key AWS shows.
 - known_hosts: it stores every ssh server's fingerprint you have connected to 
 
 ## Rules

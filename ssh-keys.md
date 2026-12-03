@@ -53,3 +53,12 @@
 - Command: sudo journalctl -u ssh --since "10 min ago" | grep -i accepted
 - How I knew which login was mine: I can match my fingerprint and my key type aswell
 - What 192.168.252.1 is: it's your Mac's address on Multipass's private network, where the Mac acts as the VM's router.
+
+## Shortcut file and agent (Week 5, day 3)
+- ~/.ssh/config: it stores long ssh command so you dont have to type it everytime and in it host refers to the nickname for the serve and HostName the actual Ip address of the server and user the username you want to login as and identityfile is the private ssh key used for authentication
+- Why the file is 600 
+SSH configuration may contain sensitive information, such as private key paths and server usernames. SSH also checks permissions to prevent other users from accessing sensitive SSH files.
+- What ssh-agent and UseKeychain do, and the risk (lock your Mac)
+ssh-agent is a background program that securely manages your SSH private keys while you are logged in. UseKeychain is a macOS-specific SSH configuration option. It allows macOS SSH to use the Apple Keychain to store and retrieve your SSH private key's passphrase. If someone gets access to your unlocked Mac, they may be able to use your already-unlocked SSH agent to authenticate to remote servers.
+- ssh -v shows:
+The -v option means verbose mode. It displays detailed information about what SSH is doing during a connection.

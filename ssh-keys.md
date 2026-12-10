@@ -57,7 +57,7 @@
 ## Shortcut file and agent (Week 5, day 3)
 - ~/.ssh/config: it stores long ssh command so you dont have to type it everytime and in it host refers to the nickname for the serve and HostName the actual Ip address of the server and user the username you want to login as and identityfile is the private ssh key used for authentication
 - Why the file is 600 
- the config files contains sensitive informations like private key file so only the owner can read and write
+  Because ti prevents unauthorized users on the same system from reading and modifying ssh config settings
 - What ssh-agent and UseKeychain do, and the risk (lock your Mac)
  ssh agent is a program that securely manages ssh private key when you are loged in and usekeychain is a ssh configuration option which works with apple keychain and helps store ssh private key passphrase
 - ssh -v shows:

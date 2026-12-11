@@ -20,3 +20,13 @@
     test a second connection
 - How I proved passwords are refused:
     I used command sudo sshd -T | grep passwordauthentication which showed me passwordauthentication no than i used ssh -o PubkeyAuthentication=no lab → Permission denied (publickey) and checked it
+
+## Ports and firewalls
+- A port is like a door through which a program uses the internet for ssh its 22 and for HTTPS its 443
+- What ss -tlnp showed on my VM (each line, who it is, who can reach it):
+    ss -tlnp shows which doors are open to the outside world in my VM, Here the first 2 127.0.0.54:53  and 127.0.0.53:53 are systemd-resolver and DNS helper and can be reached by the VM itself and 0.0.0.0:22 and [::]:22 are both sshd and can be reachable my anyone
+- 0.0.0.0 vs 127.0.0.53, what each means:
+    0.0.0.0 is the sshd which listens on every address a machine has and 127.0.0.53 is the DNS helper like local host in /etc/hosts
+- A firewall / ufw is: a firewall /ufw is a guard which allows inky the authorized to access a program    On AWS it's called: security groups
+- ufw defaults (incoming / outgoing) and why:ufw incloming is drop which means denied and outgoing is acceped because no visitor gets in unless a rule is added but the user can reachout freely (apt update, curl)
+- If I enabled ufw with no rules: (your answers to the 3 questions): ufw blocks unauthorired access and if i turn it on with no rule, i will also be blocked as im not added to the rule, if my current session is closed i will be blocked 

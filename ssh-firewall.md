@@ -4,7 +4,7 @@
 - Where the real PasswordAuthentication setting was, and who wrote it:
     It is stored in /etc/ssh/sshd_config and additional config files are also stored in /etc/ssh/sshd_config.d and it is written by cloudinit or system or admin
 - Why my file is called 10-hardening.conf:
-    it 10 controls its position in alphabetical loading order and its hardening describes it purpose improving ssh security and conf tells that its a config file
+    it is 10 as sshd uses the first value it finds, so 10- is read before 60- and wins. and its hardening describes it purpose improving ssh security and conf tells that its a config file
 - What each of my 4 lines does:
     PasswordAuthentication no = no pw logins
     KbdInteractiveAuthentication no = Closes a second password-style door
